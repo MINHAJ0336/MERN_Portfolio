@@ -98,7 +98,14 @@ const Experience = () => {
                       <h4 className="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
                         {exp.role}
                       </h4>
-                      <p className="text-sm font-medium text-slate-300 mb-3">{exp.company}</p>
+                      <div className="mb-3 flex flex-wrap items-center gap-2">
+                        <p className="text-sm font-medium text-slate-300">{exp.company}</p>
+                        {exp.status && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
+                            <FaCheckCircle size={10} /> {exp.status}
+                          </span>
+                        )}
+                      </div>
 
                       <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
                         {exp.description}

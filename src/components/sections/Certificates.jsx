@@ -1,133 +1,210 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaAward, FaCalendarAlt, FaTimes, FaShieldAlt } from 'react-icons/fa';
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  FaAward,
+  FaCalendarAlt,
+  FaExternalLinkAlt,
+  FaFilePdf,
+  FaSearch,
+  FaTimes,
+  FaExpandAlt,
+} from 'react-icons/fa';
 import { certificates } from '../../data/certificates';
 import SectionTitle from '../common/SectionTitle';
 
+const categories = ['All', ...new Set(certificates.map((certificate) => certificate.category))];
+
 const Certificates = () => {
-  const [activeCert, setActiveCert] = useState(null);
+  const [activeCertificate, setActiveCertificate] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredCertificates = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+    return certificates.filter((certificate) => {
+      const matchesCategory = activeCategory === 'All' || certificate.category === activeCategory;
+      const matchesSearch = !query || [certificate.title, certificate.issuer, certificate.category]
+        .some((value) => value.toLowerCase().includes(query));
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, searchTerm]);
 
   return (
     <section id="certificates" className="section-padding relative">
       <div className="container mx-auto max-w-7xl">
         <SectionTitle
-          badge="Credentials & Certifications"
-          title="Verified Technical Certifications"
-          subtitle="Accredited diplomas and technical credentials acquired throughout my continuous software engineering path."
+          badge="Credentials & Achievements"
+          title="Certifications & Learning Journey"
+          subtitle="A collection of professional training, technical certifications, internships and achievements. Select any credential to inspect its original certificate."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certificates.map((cert, idx) => {
-            const Icon = cert.icon;
-            return (
-              <motion.div
-                key={cert.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                onClick={() => setActiveCert(cert)}
-                className="group relative p-6 rounded-2xl bg-slate-900/50 backdrop-blur-xl border border-slate-800/80 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer flex flex-col justify-between"
+        <div className="mb-8 flex flex-col gap-4">
+          <label className="relative block w-full max-w-md">
+            <FaSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search certificates or issuers..."
+              className="w-full rounded-xl border border-slate-700 bg-slate-900/70 py-3 pl-11 pr-4 text-sm text-slate-200 outline-none transition focus:border-indigo-500"
+              aria-label="Search certificates"
+            />
+          </label>
+          <div className="flex flex-wrap gap-2" aria-label="Filter certificates by category">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-full border px-3.5 py-2 text-xs font-medium transition ${
+                  activeCategory === category
+                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-300'
+                    : 'border-slate-700 bg-slate-900/50 text-slate-400 hover:border-slate-500 hover:text-white'
+                }`}
               >
-                <div>
-                  {/* Top category & year */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800/80 text-indigo-300 border border-slate-700/60">
-                      {cert.category}
-                    </span>
-                    <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-                      <FaCalendarAlt size={10} className="text-slate-500" />
-                      {cert.year}
-                    </span>
-                  </div>
-
-                  {/* Icon & Title */}
-                  <div className="flex items-start gap-3.5 mb-3">
-                    <div className="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0 shadow-sm">
-                      <Icon size={20} />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
-                        {cert.title}
-                      </h3>
-                      <p className="text-xs text-slate-400 mt-0.5">{cert.issuer}</p>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                    {cert.description}
-                  </p>
-                </div>
-
-                {/* Footer preview button */}
-                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 group-hover:text-indigo-400 transition-colors">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <FaAward size={12} className="text-indigo-400" />
-                    <span>Verified Credential</span>
-                  </span>
-                  <span className="text-[11px] underline underline-offset-2">Inspect Details</span>
-                </div>
-              </motion.div>
-            );
-          })}
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Certificate Inspection Modal */}
+        <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
+          <span>{filteredCertificates.length} credentials</span>
+          <span>Original documents available where provided</span>
+        </div>
+
+        {filteredCertificates.length ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCertificates.map((certificate, index) => (
+              <motion.article
+                key={certificate.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
+                className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-indigo-950/30"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveCertificate(certificate)}
+                  className="block w-full text-left"
+                  aria-label={`View ${certificate.title}`}
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950 p-2">
+                    <img
+                      src={certificate.image}
+                      alt={`${certificate.title} certificate preview`}
+                      loading="lazy"
+                      className="h-full w-full rounded-lg object-contain transition duration-500 group-hover:scale-[1.025]"
+                    />
+                    <span className="absolute right-4 top-4 rounded-full border border-white/10 bg-slate-950/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-indigo-200 backdrop-blur">
+                      {certificate.type}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-1 text-[10px] font-medium text-indigo-300">
+                        {certificate.category}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-slate-500">
+                        <FaCalendarAlt /> {certificate.date}
+                      </span>
+                    </div>
+                    <h3 className="mb-2 text-base font-bold leading-snug text-white transition group-hover:text-indigo-300">
+                      {certificate.title}
+                    </h3>
+                    <p className="mb-4 text-xs text-slate-400">{certificate.issuer}</p>
+                    <div className="flex items-center justify-between border-t border-slate-800 pt-3 text-xs">
+                      <span className="flex items-center gap-2 text-slate-400">
+                        <FaAward className="text-indigo-400" /> Credential
+                      </span>
+                      <span className="flex items-center gap-2 font-semibold text-indigo-300">
+                        View Certificate <FaExpandAlt size={10} />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </motion.article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-slate-700 p-10 text-center text-sm text-slate-400">
+            No certificates match your search. Try another keyword or category.
+          </div>
+        )}
+
         <AnimatePresence>
-          {activeCert && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-              <motion.div
+          {activeCertificate && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+              <motion.button
+                type="button"
+                aria-label="Close certificate preview"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                onClick={() => setActiveCert(null)}
-                className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+                onClick={() => setActiveCertificate(null)}
+                className="absolute inset-0 cursor-default bg-black/85 backdrop-blur-sm"
               />
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="relative w-full max-w-lg bg-[#0a0f1e] border border-slate-700 rounded-2xl p-6 shadow-2xl z-10 space-y-5"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="certificate-modal-title"
+                initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 18, scale: 0.98 }}
+                className="relative z-10 flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#0a0f1e] shadow-2xl"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                  <div className="flex items-center gap-2 text-indigo-400 font-mono text-xs font-semibold">
-                    <FaShieldAlt />
-                    <span>Credential Verification</span>
+                <div className="flex items-start justify-between gap-4 border-b border-slate-800 p-4 sm:p-5">
+                  <div>
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-400">Certificate details</p>
+                    <h3 id="certificate-modal-title" className="text-lg font-bold text-white">{activeCertificate.title}</h3>
+                    <p className="mt-1 text-xs text-slate-400">{activeCertificate.issuer} · {activeCertificate.date}</p>
                   </div>
                   <button
-                    onClick={() => setActiveCert(null)}
-                    className="text-slate-400 hover:text-white p-1"
+                    type="button"
+                    onClick={() => setActiveCertificate(null)}
+                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                    aria-label="Close"
                   >
-                    <FaTimes size={16} />
+                    <FaTimes />
                   </button>
                 </div>
-
-                <div className="text-center py-4">
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 mx-auto flex items-center justify-center text-3xl mb-4">
-                    <FaAward />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">{activeCert.title}</h3>
-                  <p className="text-sm text-slate-300 font-medium">{activeCert.issuer}</p>
-                  <p className="text-xs font-mono text-slate-500 mt-1">Conferred Year: {activeCert.year}</p>
+                <div className="min-h-0 flex-1 overflow-auto bg-slate-950 p-3 sm:p-5">
+                  <img
+                    src={activeCertificate.image}
+                    alt={`${activeCertificate.title} original certificate`}
+                    className="mx-auto h-auto max-h-[65vh] w-full object-contain"
+                  />
+                  <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-slate-300">
+                    {activeCertificate.description}
+                  </p>
                 </div>
-
-                <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                  {activeCert.description}
-                </div>
-
-                <div className="flex justify-end pt-2">
-                  <button
-                    onClick={() => setActiveCert(null)}
-                    className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
-                  >
-                    Close Preview
-                  </button>
+                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-800 p-4">
+                  {activeCertificate.file && (
+                    <a
+                      href={activeCertificate.file}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-indigo-500 hover:text-white"
+                    >
+                      <FaFilePdf /> Open Original PDF
+                    </a>
+                  )}
+                  {activeCertificate.verifyUrl && (
+                    <a
+                      href={activeCertificate.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                    >
+                      Verify Credential <FaExternalLinkAlt size={10} />
+                    </a>
+                  )}
                 </div>
               </motion.div>
             </div>
           )}
         </AnimatePresence>
-
       </div>
     </section>
   );

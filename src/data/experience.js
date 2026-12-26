@@ -3,10 +3,11 @@ export const experience = [
     id: 'exp-1',
     role: 'Frontend Development & JavaScript Frameworks Intern',
     company: 'INTRAPRENEUR',
-    period: '19 Oct 2026 - 18 Nov 2026',
+    period: '19 Oct – 18 Nov 2026',
+    status: 'Completed · 18 November 2026',
     location: 'Pakistan',
     type: 'Internship',
-    description: 'Completed a one-month internship focused on frontend development and JavaScript frameworks.',
+    description: 'Successfully completed the IntraShip 2026 internship on 18 November 2026, following the programme commencement on 19 October 2026. The internship focused on frontend development and JavaScript frameworks.',
     achievements: [
       'Worked with Next.js and frontend workflows on user-facing application features.',
       'Contributed to User Access Management (UAM), including role-based access concepts and access-related interface workflows.',
