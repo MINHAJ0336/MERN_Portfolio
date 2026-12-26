@@ -1,17 +1,28 @@
-# React + Vite
+# Minhaj Ahmed Khan - Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React portfolio built with Vite, Tailwind CSS, Framer Motion and React Icons.
 
-Currently, two official plugins are available:
+## Requirements
+- Node.js 20.19+ or 22.12+
+- npm
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Production build
+```bash
+npm run build
+npm run preview
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Main portfolio data
+- `src/data/personalInfo.js` - profile and contact details
+- `src/data/skills.js` - technical skill categories
+- `src/data/experience.js` - internship experience
+- `src/data/education.js` - education history
+- `src/data/projects.js` - project cards and links
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
- 
+Update these data files when your verified skills, contact information, experience or projects change. Only add live demo and repository URLs that are publicly available.

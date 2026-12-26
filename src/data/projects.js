@@ -1,5 +1,61 @@
 export const projects = [
   {
+    id: 'learnora',
+    title: 'Learnora - LMS & Course Marketplace',
+    category: 'Full-Stack',
+    description: 'A multi-role learning platform supporting students, trainers and administrators with course delivery, progress tracking and platform management workflows.',
+    image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=350&fit=crop',
+    link: '',
+    github: '',
+    technologies: ['MongoDB', 'Mongoose', 'JWT', 'Stripe', 'Socket.IO'],
+    features: [
+      'Student, Trainer and Admin workflows',
+      'Course management, enrollment and approvals',
+      'Learning progress, reviews and wishlists',
+      'Notifications, dashboards and revenue analytics',
+      'Real-time chat'
+    ],
+    featured: true,
+    tags: ['MERN', 'LMS', 'Marketplace']
+  },
+  {
+    id: 'eventhub',
+    title: 'EventHub - Event Discovery Platform',
+    category: 'Full-Stack',
+    description: 'An event discovery and community engagement application with authentication, event browsing and user interaction features.',
+    image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&h=350&fit=crop',
+    link: '',
+    github: 'https://github.com/MINHAJ0336/Frontend_hackathon',
+    technologies: ['Next.js', 'REST APIs', 'JWT', 'MySQL', 'Cloudinary', 'Leaflet', 'Framer Motion'],
+    features: [
+      'Authentication and protected routes',
+      'Event discovery and category browsing',
+      'RSVPs and favorites',
+      'Reviews and admin controls'
+    ],
+    featured: true,
+    tags: ['Next.js', 'Events', 'Community']
+  },
+  {
+    id: 'restohub',
+    title: 'RestoHub - Food Ordering Application',
+    category: 'Full-Stack',
+    description: 'A full-stack food ordering application with customer ordering workflows and an administration dashboard.',
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=350&fit=crop',
+    link: 'https://minhajfoodwebsite.netlify.app/',
+    github: 'https://github.com/MINHAJ0336/React_Food_website',
+    technologies: ['React.js', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion', 'EmailJS'],
+    features: [
+      'Authentication and protected routes',
+      'OTP-based password reset',
+      'Cart, checkout and order workflows',
+      'Favorites, reviews and admin dashboard'
+    ],
+    featured: true,
+    tags: ['React', 'Food Ordering', 'Full-Stack']
+  },
+
+  {
     id: 'mk-jewellery',
     title: 'MK Jewellery',
     category: 'E-commerce',
@@ -181,4 +237,4 @@ export const projects = [
   }
 ];
 
-export const projectCategories = ['All', 'HTML/CSS', 'JavaScript', 'React', 'E-commerce', 'Full Website'];
+export const projectCategories = ['All', 'Full-Stack', 'HTML/CSS', 'JavaScript', 'React', 'E-commerce', 'Full Website'];

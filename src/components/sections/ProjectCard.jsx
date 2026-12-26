@@ -51,15 +51,21 @@ const ProjectCard = ({ project, onOpenDetails }) => {
               <FaInfoCircle size={13} />
               <span>Details</span>
             </button>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors flex items-center gap-2 shadow-lg shadow-indigo-600/40 cursor-pointer"
-            >
-              <FaExternalLinkAlt size={11} />
-              <span>Live Demo</span>
-            </a>
+            {project.link ? (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors flex items-center gap-2 shadow-lg shadow-indigo-600/40 cursor-pointer"
+              >
+                <FaExternalLinkAlt size={11} />
+                <span>Live Demo</span>
+              </a>
+            ) : (
+              <span className="px-4 py-2 rounded-xl bg-slate-800 text-slate-400 text-xs font-semibold border border-slate-700">
+                Demo not listed
+              </span>
+            )}
           </div>
         </div>
 
@@ -114,15 +120,17 @@ const ProjectCard = ({ project, onOpenDetails }) => {
               <FaGithub size={14} />
             </a>
           )}
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-all shadow-sm"
-          >
-            <span>Live Demo</span>
-            <FaExternalLinkAlt size={10} />
-          </a>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-all shadow-sm"
+            >
+              <span>Live Demo</span>
+              <FaExternalLinkAlt size={10} />
+            </a>
+          )}
         </div>
       </div>
     </motion.div>

@@ -6,9 +6,9 @@ import {
   SiExpress, 
   SiMongodb, 
   SiJsonwebtokens, 
-  SiStripe, 
-  SiSocketdotio, 
-  SiTailwindcss 
+  SiTailwindcss,
+  SiNextdotjs,
+  SiTypescript
 } from 'react-icons/si';
 import { skillsCategories } from '../../data/skills';
 import SectionTitle from '../common/SectionTitle';
@@ -16,13 +16,13 @@ import SkillBar from '../common/SkillBar';
 
 const mernHighlights = [
   { name: 'React.js', role: 'Frontend UI', icon: FaReact, color: 'text-cyan-400', border: 'border-cyan-500/30', bg: 'bg-cyan-500/10' },
-  { name: 'Node.js', role: 'Runtime Env', icon: SiNodedotjs, color: 'text-emerald-400', border: 'border-emerald-500/30', bg: 'bg-emerald-500/10' },
-  { name: 'Express.js', role: 'Backend API', icon: SiExpress, color: 'text-slate-100', border: 'border-slate-500/30', bg: 'bg-slate-500/10' },
+  { name: 'Next.js', role: 'React Framework', icon: SiNextdotjs, color: 'text-white', border: 'border-slate-500/30', bg: 'bg-slate-500/10' },
+  { name: 'TypeScript', role: 'Typed JavaScript', icon: SiTypescript, color: 'text-blue-400', border: 'border-blue-500/30', bg: 'bg-blue-500/10' },
+  { name: 'Node.js', role: 'Backend Runtime', icon: SiNodedotjs, color: 'text-emerald-400', border: 'border-emerald-500/30', bg: 'bg-emerald-500/10' },
+  { name: 'Express.js', role: 'REST APIs', icon: SiExpress, color: 'text-slate-100', border: 'border-slate-500/30', bg: 'bg-slate-500/10' },
   { name: 'MongoDB', role: 'NoSQL Database', icon: SiMongodb, color: 'text-green-500', border: 'border-green-500/30', bg: 'bg-green-500/10' },
-  { name: 'JWT', role: 'Auth & Tokens', icon: SiJsonwebtokens, color: 'text-pink-400', border: 'border-pink-500/30', bg: 'bg-pink-500/10' },
-  { name: 'Stripe', role: 'Payments', icon: SiStripe, color: 'text-indigo-400', border: 'border-indigo-500/30', bg: 'bg-indigo-500/10' },
-  { name: 'Socket.IO', role: 'Real-Time Web', icon: SiSocketdotio, color: 'text-sky-300', border: 'border-sky-500/30', bg: 'bg-sky-500/10' },
-  { name: 'Tailwind CSS', role: 'Modern Styling', icon: SiTailwindcss, color: 'text-teal-400', border: 'border-teal-500/30', bg: 'bg-teal-500/10' },
+  { name: 'JWT / RBAC', role: 'Authentication', icon: SiJsonwebtokens, color: 'text-pink-400', border: 'border-pink-500/30', bg: 'bg-pink-500/10' },
+  { name: 'Tailwind CSS', role: 'UI Styling', icon: SiTailwindcss, color: 'text-teal-400', border: 'border-teal-500/30', bg: 'bg-teal-500/10' },
 ];
 
 const Skills = () => {
@@ -38,8 +38,8 @@ const Skills = () => {
       <div className="container mx-auto max-w-7xl">
         <SectionTitle
           badge="Technical Proficiency"
-          title="MERN Stack & Tech Arsenal"
-          subtitle="Real, practical tools and frameworks I use every day to build modern, scalable full-stack web applications."
+          title="Full-Stack Skills & Technologies"
+          subtitle="Technologies and tools used across my frontend, backend, database, authentication and integration work."
         />
 
         {/* Featured MERN Stack Tech Strip */}
@@ -59,12 +59,12 @@ const Skills = () => {
                 Specialized Stack
               </span>
               <h3 className="text-xl font-bold text-white tracking-tight mt-0.5">
-                MERN Stack & Core Production Technologies
+                Core Full-Stack Technologies
               </h3>
             </div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-xs font-medium text-indigo-300">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Full-Stack Ready</span>
+              <span>Core Technologies</span>
             </div>
           </div>
 

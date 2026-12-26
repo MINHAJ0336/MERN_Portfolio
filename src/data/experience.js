@@ -1,34 +1,47 @@
 export const experience = [
   {
     id: 'exp-1',
-    role: 'Freelance Web Developer',
-    company: 'Remote / Self-Employed',
-    period: '2023 - Present',
-    location: 'Remote',
-    type: 'Freelance',
-    description: 'Developing custom, responsive web solutions for business clients, small enterprises, and online stores.',
+    role: 'Frontend Development & JavaScript Frameworks Intern',
+    company: 'INTRAPRENEUR',
+    period: '19 Oct 2026 - 18 Nov 2026',
+    location: 'Pakistan',
+    type: 'Internship',
+    description: 'Completed a one-month internship focused on frontend development and JavaScript frameworks.',
     achievements: [
-      'Engineered dynamic and fast-loading web applications tailored to specific client needs.',
-      'Designed mobile-first UI components ensuring 100% responsiveness across devices.',
-      'Integrated frontend user interfaces with PHP/Laravel backends and database schemas.',
-      'Maintained direct client communication, gathering requirements and delivering iterative prototypes.'
+      'Worked with Next.js and frontend workflows on user-facing application features.',
+      'Contributed to User Access Management (UAM), including role-based access concepts and access-related interface workflows.',
+      'Used Jira to manage team tasks, project progress and bugs.',
+      'Used Figma for interface design and UI handoff.'
     ],
-    technologies: ['React', 'JavaScript', 'Tailwind CSS', 'PHP', 'Laravel', 'Bootstrap']
+    technologies: ['Next.js', 'JavaScript', 'Jira', 'Figma', 'UAM', 'RBAC']
   },
   {
     id: 'exp-2',
-    role: 'Web Developer Intern',
-    company: 'Gegistan Software House',
-    period: 'Jun 2024 - Aug 2024',
+    role: 'Frontend Developer Intern (Virtual)',
+    company: 'Apexcify Technology',
+    period: 'Nov 2025 - Dec 2025',
+    location: 'Islamabad, Pakistan',
+    type: 'Internship',
+    description: 'Worked on responsive frontend interfaces and collaborative development workflows.',
+    achievements: [
+      'Built responsive React.js and Tailwind CSS interfaces across screen sizes.',
+      'Resolved cross-browser layout issues and contributed to frontend performance and page-loading improvements.',
+      'Used Git and GitHub workflows while collaborating with the development team and meeting sprint milestones.'
+    ],
+    technologies: ['React.js', 'Tailwind CSS', 'Git', 'GitHub']
+  },
+  {
+    id: 'exp-3',
+    role: 'Web Development Intern (Onsite)',
+    company: 'Geekistans (Stans Company)',
+    period: 'Mar 2021 - May 2021',
     location: 'Hyderabad, Pakistan',
     type: 'Internship',
-    description: 'Collaborated on real-world software house projects, contributing to responsive web templates, backend scripts, and database interactions.',
+    description: 'Contributed to web development projects through frontend components and basic backend integration.',
     achievements: [
-      'Built and refined responsive web layouts utilizing Bootstrap, HTML5, CSS3, and JavaScript.',
-      'Worked with senior engineers on PHP backend logic and MySQL database querying.',
-      'Assisted in debugging cross-browser UI defects and optimizing webpage rendering times.',
-      'Practiced collaborative Git version control workflows and feature branching.'
+      'Converted wireframes into interactive, responsive interfaces aligned with client requirements.',
+      'Participated in team stand-ups and delivered assigned development modules.'
     ],
-    technologies: ['Bootstrap', 'PHP', 'MySQL', 'JavaScript', 'HTML5/CSS3', 'Git']
+    technologies: ['Web Development', 'Frontend', 'Backend Integration']
   }
 ];

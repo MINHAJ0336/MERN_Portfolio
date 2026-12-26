@@ -1,29 +1,27 @@
 export const education = [
   {
     id: 'edu-1',
-    degree: 'BS in Software Engineering',
-    institution: 'University of Sindh',
-    period: '2023 - 2027',
-    location: 'Jamshoro / Hyderabad, Pakistan',
-    status: 'In Progress',
-    description: 'Comprehensive undergraduate software engineering program focusing on software architecture, algorithms, web technologies, and database design.',
+    degree: 'Bachelor of Science in Software Engineering',
+    institution: 'Virtual University, Islamabad, Pakistan',
+    period: 'Jan 2023 - Dec 2026 (Expected Graduation)',
+    location: 'Pakistan',
+    status: 'Expected Graduation',
+    description: 'Undergraduate degree in Software Engineering.',
     highlights: [
-      'Core course modules: Object-Oriented Programming, Data Structures, Database Systems, Web Engineering',
-      'Hands-on laboratory projects utilizing modern web standards and architectural design patterns',
-      'Active focus on software quality assurance, responsive design paradigms, and system scalability'
+      'Software engineering fundamentals and development practices',
+      'Web application development and database-backed projects'
     ]
   },
   {
     id: 'edu-2',
-    degree: 'Intermediate (Pre-Engineering)',
-    institution: 'Kohsar College',
-    period: '2020 - 2022',
-    location: 'Hyderabad, Pakistan',
+    degree: 'Intermediate (HSC) - Pre-Engineering',
+    institution: 'Govt Boys Degree College, Kohsar',
+    period: 'Aug 2020 - Oct 2022',
+    location: 'Pakistan',
     status: 'Completed',
-    description: 'Higher secondary certificate emphasizing foundational analytical disciplines.',
+    description: 'Higher Secondary Certificate in Pre-Engineering.',
     highlights: [
-      'Advanced Mathematics, Applied Physics, and Computer Science foundations',
-      'Strong logical problem-solving and algorithmic thinking foundation'
+      'Pre-Engineering academic program'
     ]
   }
 ];
